@@ -1,0 +1,963 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII profile restricted to owner and administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "School-visible non-PII user profile with grade and role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin"]
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Student grade from 1 to 12"
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "grade", "section", "createdAt", "updatedAt"]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Trusted administrator lookup registry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Scheduled or active live computer science classroom session for grades 1-12.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "live", "ended"]
+        },
+        "scheduledAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "whiteboardContent": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "whiteboardLanguage": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "meetNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "activeChapterNumber": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "topic",
+        "grade",
+        "teacherId",
+        "teacherName",
+        "status",
+        "scheduledAt",
+        "durationMinutes",
+        "whiteboardContent",
+        "whiteboardLanguage",
+        "meetNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveClassMessage": {
+      "title": "LiveClassMessage",
+      "description": "Real-time classroom chat message or raised-hand question inside a live class.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["chat", "hand_raise", "announcement"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "classId", "senderId", "senderName", "senderRole", "type", "text", "resolved", "createdAt"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Computer science homework assignment assigned for a grade level.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "subjectTopic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "maxMarks": {
+          "type": "integer"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "grade",
+        "subjectTopic",
+        "dueDate",
+        "maxMarks",
+        "teacherId",
+        "teacherName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomeworkSubmission": {
+      "title": "HomeworkSubmission",
+      "description": "Student homework solution and teacher grading record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "homeworkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "homeworkTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "answerText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "codeSnippet": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "attachmentLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "graded"]
+        },
+        "marks": {
+          "type": "integer"
+        },
+        "teacherFeedback": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "homeworkId",
+        "homeworkTitle",
+        "grade",
+        "studentId",
+        "studentName",
+        "answerText",
+        "codeSnippet",
+        "attachmentLink",
+        "status",
+        "marks",
+        "teacherFeedback",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Computer science quiz created by teachers for grades 1-12.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "questions": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "grade",
+        "topic",
+        "durationMinutes",
+        "createdBy",
+        "creatorName",
+        "questions",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed student quiz attempt with score and summary.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "percentage": {
+          "type": "integer"
+        },
+        "answersSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "quizId",
+        "quizTitle",
+        "grade",
+        "studentId",
+        "studentName",
+        "score",
+        "totalQuestions",
+        "percentage",
+        "answersSummary",
+        "completedAt"
+      ]
+    },
+    "DoubtQuestion": {
+      "title": "DoubtQuestion",
+      "description": "Student question posted to the Question & Doubt Solver desk.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 200
+        },
+        "questionText": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "codeSnippet": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "solved"]
+        },
+        "solutionsCount": {
+          "type": "integer"
+        },
+        "acceptedSolutionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "questionText",
+        "codeSnippet",
+        "grade",
+        "topic",
+        "authorId",
+        "authorName",
+        "status",
+        "solutionsCount",
+        "acceptedSolutionId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoubtSolution": {
+      "title": "DoubtSolution",
+      "description": "Step-by-step solution posted for a student question.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doubtId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin"]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 4000
+        },
+        "codeExample": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "doubtId",
+        "authorId",
+        "authorName",
+        "authorRole",
+        "explanation",
+        "codeExample",
+        "isVerified",
+        "createdAt"
+      ]
+    },
+    "TeacherInvite": {
+      "title": "TeacherInvite",
+      "description": "Admin-issued teacher verification invite code.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "label", "active", "createdBy", "createdAt"]
+    },
+    "TeacherRequest": {
+      "title": "TeacherRequest",
+      "description": "Teacher onboarding or invite-code verification record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subjectSpecialty": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "inviteCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "subjectSpecialty", "inviteCode", "status", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application settings, feature locks, and school announcements controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolBanner": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bannerEnabled": {
+          "type": "boolean"
+        },
+        "allowLiveClasses": {
+          "type": "boolean"
+        },
+        "allowHomeworkUploads": {
+          "type": "boolean"
+        },
+        "allowQuizzes": {
+          "type": "boolean"
+        },
+        "allowStudentDoubts": {
+          "type": "boolean"
+        },
+        "allowTeacherSelfSignup": {
+          "type": "boolean"
+        },
+        "allowAiTutor": {
+          "type": "boolean"
+        },
+        "maintenanceMode": {
+          "type": "boolean"
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "schoolBanner",
+        "bannerEnabled",
+        "allowLiveClasses",
+        "allowHomeworkUploads",
+        "allowQuizzes",
+        "allowStudentDoubts",
+        "allowTeacherSelfSignup",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact Us inquiry delivered to school administrator email and mobile inbox.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "senderEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "senderPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["student", "teacher", "parent", "visitor"]
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "read", "replied"]
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderUid",
+        "senderName",
+        "senderEmail",
+        "senderPhone",
+        "senderRole",
+        "grade",
+        "subject",
+        "message",
+        "status",
+        "adminReply",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user PII isolated to owner and admin."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII school profile with grade and role."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Admin role lookup documents."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global app controls and announcement settings managed by Admin."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact Us inquiries viewable by sender and School Admin."
+    },
+    "/teacherInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/TeacherInvite" },
+      "description": "Admin-issued invite codes for verified teacher onboarding."
+    },
+    "/teacherRequests/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherRequest" },
+      "description": "Teacher verification requests and invite code redemptions."
+    },
+    "/liveClasses/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClass" },
+      "description": "Live and scheduled classes for grades 1-12."
+    },
+    "/liveClasses/{classId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/LiveClassMessage" },
+      "description": "Live classroom chat and raised-hand questions."
+    },
+    "/homeworks/{homeworkId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Homework assignments per grade."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/HomeworkSubmission" },
+      "description": "Student homework submissions and teacher grades."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Teacher-published quizzes per grade."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student quiz attempt history and scores."
+    },
+    "/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/DoubtQuestion" },
+      "description": "Student questions and doubts."
+    },
+    "/doubts/{doubtId}/solutions/{solutionId}": {
+      "schema": { "$ref": "#/entities/DoubtSolution" },
+      "description": "Solutions posted for student questions."
+    }
+  }
+}

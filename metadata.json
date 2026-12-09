@@ -1,0 +1,6 @@
+{
+  "name": "Swasti School of Education",
+  "description": "Online computer education platform for Classes 1 to 12 featuring live classes, homework submission, interactive quizzes, and a step-by-step question solution lab.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
